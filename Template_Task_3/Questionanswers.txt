@@ -1,0 +1,25 @@
+﻿Fråga 1: Stacken fungerar på så sätt att man har en stapel av olika anrop, metodparametrar, värden t.ex. som är av formen Last in first out (LIFO). 
+Man använder det som är på toppen av stapeln först och sedan det under etc. etc. Om man använder sig av functioncalls som ett exempel så börjar den med metoden längst ner i sina nästade calls och sedan går uppåt tills den hamnar i main.
+Main:
+	calls function 1()
+		function 1:
+			calls function 2()
+				function 2:
+					int i = 0;
+					return
+Så ser stacken ut uppifrån och ner:
+	function 2
+	function 1
+	main
+	Vilket ger ordningen de exekveras i.
+
+
+Heap är mer som ett lager där allt har sina egna hyllor och platser, vet man var något är förvarat så kan man gå direkt dit och hämta objektet. T.ex. klasser eller interface eller strängar. 
+Det är mer byggt för förvaring än vad stacken är, speciellt då stacken har begränsat med utrymme. Addresser till minnesplatser på heapen kan existera båda i stacken och i heap t.ex. ett class objekt som pekar på ett annat genom komposition. 
+Om man har tappat alla referenser till objekt i Heap så kommer garbage collector ta bort dem till slut medans stackens objekt försvinner direkt när de går ur scope. 
+
+Fråga 2: Value types är sådana typer som inte lagras som referenser (såvida de inte är allokerade genom class instanser), de lagras direkt på stacken medans reference types lagras på Heap.
+T.ex. om du nu skulle läsa in en bild i ditt program så skulle den antagligen vara för stor för att leva på stacken. 
+
+Fråga 3: Den första är inte en referens och lagras därför på stacken och när vi säger att y = x så sparar vi endast värdet, inte en pointer till där x lever i minnet. 
+På alternativ 2 så är den en referens då den skapas genom en class som ligger på heapen och därmed skapar en reference type och vi pekar om våran pointer till y =x minnesaddress. 
