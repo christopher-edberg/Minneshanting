@@ -12,7 +12,7 @@ namespace Template_Task_3.Queue
         // DEL 2 - QUEUE
         // ============================================================
 
-        public static void AddCustomerToQueue(List<string> logMessages, Queue<Customer>customerQueue)
+        public static void AddCustomerToQueue()//List<string> logMessages, Queue<Customer>customerQueue)
         {
             //Console.WriteLine("TODO: Implementera AddCustomerToQueue.");
 
@@ -24,15 +24,15 @@ namespace Template_Task_3.Queue
             // Lägg till ett loggmeddelande i logMessages.
             string name = InputHelpers.ReadString($"Skriv in ditt namn.{Environment.NewLine}");
             Customer c = new(name);
-            customerQueue.Enqueue(c);
-            Console.WriteLine($"{name} har lagts till i customerQueue på plats {customerQueue.Count}.");
-            logMessages.Add($"{name} har lagts till i customerQueue på plats {customerQueue.Count}.");
+            Variables.customerQueue.Enqueue(c);
+            Console.WriteLine($"{name} har lagts till i customerQueue på plats {Variables.customerQueue.Count}.");
+            Variables.logMessages.Add($"{name} har lagts till i customerQueue på plats {Variables.customerQueue.Count}.");
             // Fråga:
             // Vad betyder FIFO?
             Console.WriteLine("Svar: First in first out. Det objekt som har lagts till först är först att användas.");
         }
 
-        public static void ServeNextCustomer(List<string> logMessages, Queue<Customer> customerQueue)
+        public static void ServeNextCustomer()//List<string> logMessages, Queue<Customer> customerQueue)
         {
             //Console.WriteLine("TODO: Implementera ServeNextCustomer.");
 
@@ -42,19 +42,19 @@ namespace Template_Task_3.Queue
             // Använd Dequeue för att ta bort och hämta den första kunden.
             // Skriv ut vilken kund som blev betjänad.
             // Lägg till ett loggmeddelande i logMessages.
-            if (customerQueue.Count == 0) Console.WriteLine($"customerQueue är tom. {Environment.NewLine}");
+            if (Variables.customerQueue.Count == 0) Console.WriteLine($"customerQueue är tom. {Environment.NewLine}");
             else
             {
-                Customer customer = customerQueue.Dequeue();
+                Customer customer = Variables.customerQueue.Dequeue();
                 Console.WriteLine($"Kund med namn {customer.Name} blev betjänad.");
-                logMessages.Add($"{customer.Name} har blivit betjänad.");
+                Variables.logMessages.Add($"{customer.Name} har blivit betjänad.");
             }
             // Fråga:
             // Varför passar Queue bättre än Stack för en kundkö?
             Console.WriteLine("Svar: För att stack är LIFO, man vill ju inte att den som var där först ska vänta längst. Inte bra för affärerna.");
         }
 
-        public static void PrintCustomerQueue(Queue<Customer> customerQueue)
+        public static void PrintCustomerQueue()//Queue<Customer> customerQueue)
         {
             Console.WriteLine("=== Kundkö ===");
 
@@ -69,11 +69,11 @@ namespace Template_Task_3.Queue
             // 3. Stina (2026-05-26 10:03)
             //
             // Tips: foreach fungerar på Queue utan att ta bort elementen.
-            if (customerQueue.Count == 0) Console.WriteLine($"customerQueue är tom. {Environment.NewLine}");
+            if (Variables.customerQueue.Count == 0) Console.WriteLine($"customerQueue är tom. {Environment.NewLine}");
             else
             {
                 int counter = 0;
-                foreach (Customer customer in customerQueue)
+                foreach (Customer customer in Variables.customerQueue)
                 {
                     Console.WriteLine($"{++counter}. {customer.Name} ({customer.AddedAt})");
                 }

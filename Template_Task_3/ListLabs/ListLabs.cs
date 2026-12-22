@@ -10,7 +10,7 @@ namespace Template_Task_3.ListLabs
         {
             Console.WriteLine("=== List-labb ===");
 
-            List<string> shoppingList = new List<string>();
+            List<string> shoppingList = new();
 
             PrintListInfo(shoppingList, "Start");
 

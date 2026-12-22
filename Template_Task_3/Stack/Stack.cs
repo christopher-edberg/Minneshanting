@@ -12,7 +12,7 @@ namespace Template_Task_3.Stack
         // DEL 3 - STACK OCH FÖRSÄLJNING
         // ============================================================
 
-        public static void SellProduct(List<string> logMessages,Queue<Customer> customerQueue,Dictionary<string,Product> products, Stack<Sale> saleHistory)
+        public static void SellProduct()//List<string> logMessages,Queue<Customer> customerQueue,Dictionary<string,Product> products, Stack<Sale> saleHistory)
         {
             // 
             // Kontrollera om customerQueue är tom — skriv meddelande om den är det.
@@ -28,19 +28,19 @@ namespace Template_Task_3.Stack
             // Extra:
             // Bestäm om kunden ska tas bort från kön efter köp eller inte.
             // Motivera ditt val i kommentar.
-            if (customerQueue.Count == 0) Console.WriteLine($"customerQueue är tom. {Environment.NewLine}");
+            if (Variables.customerQueue.Count == 0) Console.WriteLine($"customerQueue är tom. {Environment.NewLine}");
             else
             {
-                Customer c = customerQueue.Peek();
+                Customer c = Variables.customerQueue.Peek();
                 string code = InputHelpers.ReadString($"Skriv in produktkod.{Environment.NewLine}").ToUpper();
-                bool ok = products.TryGetValue(code, out var product);
+                bool ok = Variables.products.TryGetValue(code, out var product);
                 if (ok && product!.Stock == 0) Console.WriteLine("Produkten är tyvärr redan slut.");
                 else if (ok)
                 {
                     product!.Stock--;
                     Sale s = new(code, product.Name, product.Price, c.Name);
-                    saleHistory.Push(s);
-                    logMessages.Add($"{product.Name} har sålts till {c.Name}.");
+                    Variables.saleHistory.Push(s);
+                    Variables.logMessages.Add($"{product.Name} har sålts till {c.Name}.");
                 }
                 else Console.WriteLine("Felaktig produktkod.");
 
@@ -53,7 +53,7 @@ namespace Template_Task_3.Stack
             Console.WriteLine("Svar: Vi använder en stack för att lätt kunna ångra den senaste försäljningen.");
         }
 
-        public static void UndoLastSale(List<string> logMessages,Dictionary<string,Product> products,Stack<Sale> saleHistory)
+        public static void UndoLastSale()//List<string> logMessages,Dictionary<string,Product> products,Stack<Sale> saleHistory)
         {
             //Console.WriteLine("TODO: Implementera UndoLastSale.");
 
@@ -64,17 +64,17 @@ namespace Template_Task_3.Stack
             // Slå upp produkten i products med försäljningens ProductCode.
             // Öka produktens Stock med 1.
             // Logga vad som ångrades i logMessages.
-            if (saleHistory.Count == 0) Console.WriteLine("SaleHistory är tom.");
+            if (Variables.saleHistory.Count == 0) Console.WriteLine("SaleHistory är tom.");
             else
             {
-                Sale s = saleHistory.Pop();
+                Sale s = Variables.saleHistory.Pop();
                 //Console.WriteLine("Skriv in produktkod.");
                 //string code = InputHelpers.ReadString("Skriv in produktkod.").ToUpper();
                 //bool ok = products.TryGetValue(code, out var product);
 
-                Product p = products[s.ProductCode];
+                Product p = Variables.products[s.ProductCode];
                 p.Stock++;
-                logMessages.Add($"Försäljning av {p.Name} har ångrats.");
+                Variables.logMessages.Add($"Försäljning av {p.Name} har ångrats.");
 
             }
             // Fråga:
