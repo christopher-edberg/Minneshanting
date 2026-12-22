@@ -1,1 +1,2 @@
-Produkten med kod TEKAKA har lagts till.
+bob har lagts till i customerQueue på plats 1.
+bob har blivit betjänad.

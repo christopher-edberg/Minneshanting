@@ -1,25 +1,35 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Text;
 using Template_Task_3.DemoClasses;
 using Template_Task_3.Helpers;
 
 namespace Template_Task_3.Dictionary
 {
-    internal static class Dictionary
+    internal class Dictionary
     {
+
+        private ProductDictionary _products;
+        private LogList _logList;
+
+        public Dictionary(ProductDictionary products, LogList logList)
+        {
+            _products = products;
+            _logList = logList;
+        }
         // ============================================================
         // DEL 1 - PRODUKTER OCH DICTIONARY
         // ============================================================
 
-        public static void SeedProducts(Dictionary<string, Product> products)
+        public void SeedProducts()
         {
             // Exempel på hur du lägger till en produkt i dictionaryn:
             // products["KAFFE"] = new Product("KAFFE", "Kaffe", 15.00m, 50);
             //
             // Lägg till minst 10 produkter i products-dictionaryn.
             // Välj egna koder, namn, priser och lagersaldon.
-
+            Dictionary<string,Product>products = _products.Products;
             products["TE"] = new Product("TE", "Te", 15.45M, 10);
             products["SOCKER"] = new Product("SOCKER", "Socker", 20.45M, 15);
             products["PAPPER"] = new Product("PAPPER", "Papper", 5.45M, 165);
@@ -34,7 +44,7 @@ namespace Template_Task_3.Dictionary
 
         }
 
-        public static void PrintProducts(/*Dictionary<string, Product> products*/)
+        public void PrintProducts(/*Dictionary<string, Product> products*/)
         {
             Console.WriteLine("=== Produkter ===");
 
@@ -44,7 +54,7 @@ namespace Template_Task_3.Dictionary
             // Räkna även ut totalt lagervärde.
             // Lagervärde för en produkt:
             // product.Price * product.Stock
-            foreach (var item in Variables.products)
+            foreach (var item in _products.Products)
             {
                 decimal value = item.Value.Price * item.Value.Stock;
                 Console.WriteLine($"{item.Value}");
@@ -59,7 +69,7 @@ namespace Template_Task_3.Dictionary
             //Allt man behöver veta är produktkoden så kan man enkelt och snabbt få ut sitt objekt utan att behöva iterera genom en list för att hitta det. 
         }
 
-        public static void FindProduct(/*Dictionary<string, Product> products*/)
+        public void FindProduct(/*Dictionary<string, Product> products*/)
         {
             Console.Write("Ange produktkod: ");
 
@@ -71,7 +81,7 @@ namespace Template_Task_3.Dictionary
             // Om produkten finns, skriv ut den.
             // Om produkten saknas, skriv ett felmeddelande.
             string code = InputHelpers.ReadString("Skriv in produktkod.").ToUpper();
-            bool ok = Variables.products.TryGetValue(code, out var product);
+            bool ok = _products.Products.TryGetValue(code, out var product);
             Console.WriteLine(ok ? product : "Produkten existerar ej");
             //Console.WriteLine("TODO: Implementera FindProduct.");
 
@@ -82,7 +92,7 @@ namespace Template_Task_3.Dictionary
             //anledning 2 är att man får en bool som säger om värdet existerar eller inte. Vi kan då använda detta för att undvika null errors och liknande. Vi förhindrar helt enkelt att programmet crashar genom osäkra operationer.
         }
 
-        public static void AddProduct(/*List<string> logMessages, Dictionary<string, Product> products*/)
+        public void AddProduct(/*List<string> logMessages, Dictionary<string, Product> products*/)
         {
             //Console.WriteLine("TODO: Implementera AddProduct.");
 
@@ -97,7 +107,7 @@ namespace Template_Task_3.Dictionary
             // Lägg till produkten i products-dictionaryn.
             // Lägg till ett loggmeddelande i logMessages.
             string code = InputHelpers.ReadString("Skriv in produktkod.").ToUpper();
-            bool ok = Variables.products.TryGetValue(code, out var product);
+            bool ok = _products.Products.TryGetValue(code, out var product);
             if (ok) Console.WriteLine("Produkten existerar redan!");
             else
             {
@@ -105,15 +115,15 @@ namespace Template_Task_3.Dictionary
                 decimal price = InputHelpers.ReadDecimal($"Skriv in priset.{Environment.NewLine}");
                 int stock = InputHelpers.ReadInt($"Skriv in lagersaldo.{Environment.NewLine}");
                 Product p = new (code, name, price, stock);
-                Variables.products[code] = p;
-                Variables.logMessages.Add($"Produkten med kod {code} har lagts till.");
+                _products.Products[code] = p;
+                _logList.LogMessages.Add($"Produkten med kod {code} har lagts till.");
             }
             // Fråga:
             // Vad är nyckeln och vad är värdet i products?
             Console.WriteLine("Svar: Nyckeln är en sträng i stora bokstäver. Alltså Code, Värdet i products är en instans av product class.");
         }
 
-        public static void ChangeStock(/*List<string> logMessages,Dictionary<string, Product> products*/)
+        public void ChangeStock(/*List<string> logMessages,Dictionary<string, Product> products*/)
         {
             //Console.WriteLine("TODO: Implementera ChangeStock.");
             // 
@@ -125,7 +135,7 @@ namespace Template_Task_3.Dictionary
             // 
             // Logga ändringen.
             string code = InputHelpers.ReadString("Skriv in produktkod.").ToUpper();
-            bool ok = Variables.products.TryGetValue(code, out var product);
+            bool ok = _products.Products.TryGetValue(code, out var product);
             if (ok)
             {
                 int oldValue = product!.Stock;
@@ -140,7 +150,7 @@ namespace Template_Task_3.Dictionary
                         else Console.WriteLine("Saldot uppdaterades ej korrekt. Försök igen!");
                     }
                 } while (ok);
-                Variables.logMessages.Add($"Lagersaldot för produkten: {code} har uppdaterat från {oldValue} till {product.Stock}");
+                _logList.LogMessages.Add($"Lagersaldot för produkten: {code} har uppdaterat från {oldValue} till {product.Stock}");
             }
             else Console.WriteLine("Felaktig produktkod.");
 
@@ -170,7 +180,7 @@ namespace Template_Task_3.Dictionary
             }
         }
 
-        public static decimal GetPriceBetter(string code /*Dictionary<string,Product> products*/)
+        public decimal GetPriceBetter(string code /*Dictionary<string,Product> products*/)
         {
             // 
             // Skriv om GetPriceBad med en lokal Dictionary istället för if/else.
@@ -185,7 +195,7 @@ namespace Template_Task_3.Dictionary
             dict["KAF"] = 15;
             dict["BUL"] = 18;
             dict["MCK"] = 35;
-            bool ok = Variables.products.TryGetValue(code, out var product);
+            bool ok = _products.Products.TryGetValue(code, out var product);
 
 
             // Fråga:

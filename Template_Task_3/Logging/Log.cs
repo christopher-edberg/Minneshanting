@@ -6,7 +6,7 @@
         // DEL 4 - LIST
         // ============================================================
 
-        public static void PrintLog()//List<string> logMessages)
+        public static void PrintLog(List<string> logMessages)//List<string> logMessages)
         {
             Console.WriteLine("=== Logg ===");
 
@@ -14,10 +14,10 @@
             // Om logMessages är tom, skriv "Inga loggmeddelanden finns."
             // Annars: loopa igenom logMessages och skriv ut varje meddelande.
 
-            if (Variables.logMessages.Count == 0) Console.WriteLine("Inga loggmeddelanden finns.");
+            if (logMessages.Count == 0) Console.WriteLine("Inga loggmeddelanden finns.");
             else
             {
-                foreach (var log in Variables.logMessages) Console.WriteLine(log);
+                foreach (var log in logMessages) Console.WriteLine(log);
             }
 
             // Fråga:
@@ -33,7 +33,7 @@
         // DEL 10 - FILHANTERING, EXTRA
         // ============================================================
 
-        public static void SaveLogToFile(/*List<string> logMessages*/)
+        public static void SaveLogToFile(List<string> logMessages)
         {
             // 
             // Kontrollera om logMessages är tom — skriv meddelande om den är det.
@@ -44,7 +44,7 @@
             // File.WriteAllLines("logg.txt", logMessages);
             // Console.WriteLine($"Sparade {logMessages.Count} rader till logg.txt");
 
-            if (Variables.logMessages.Count == 0)
+            if (logMessages.Count == 0)
             {
                 Console.WriteLine("Inga loggmeddelanden finns.");
                 return;
@@ -57,16 +57,16 @@
             bool fileExists = File.Exists(fullPath);
             if (fileExists)
             {
-                File.WriteAllLines(fullPath, Variables.logMessages);
+                File.WriteAllLines(fullPath, logMessages);
             }
             else
             {
-                Variables.logMessages.Add("Created logg file.");
-                File.WriteAllLines(fullPath, Variables.logMessages);
+                logMessages.Add("Created logg file.");
+                File.WriteAllLines(fullPath, logMessages);
                 
                 
             }
-            Console.WriteLine($"{Variables.logMessages.Count} lines saved to {fullPath} i.e. Template_Task_3/LoggData/logg.txt");
+            Console.WriteLine($"{logMessages.Count} lines saved to {fullPath} i.e. Template_Task_3/LoggData/logg.txt");
 
 
         }

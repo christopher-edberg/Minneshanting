@@ -4,9 +4,9 @@ using System.Text;
 using Template_Task_3.Helpers;
 using Template_Task_3.Logging;
 
-using Dict = Template_Task_3.Dictionary.Dictionary;
+//using Dict = Template_Task_3.Dictionary.Dictionary;
 using Que = Template_Task_3.Queue.Queue;
-using St = Template_Task_3.Stack.Stack;
+//using St = Template_Task_3.Stack.Stack;
 using BSH = Template_Task_3.Blandat_Stack_Heap;
 
 namespace Template_Task_3.UI
@@ -15,6 +15,15 @@ namespace Template_Task_3.UI
     {
         internal static void MenuLoop()
         {
+            ProductDictionary products = new();
+            LogList logList = new LogList();
+            CustomerQueues customerQueues = new CustomerQueues();
+            HistoryOfSales historyOfSales = new HistoryOfSales();
+            Dictionary .Dictionary Dict = new(products,logList);
+            Stack.Stack st = new(products, historyOfSales, logList,customerQueues);
+            Dict.SeedProducts();
+
+
             bool running = true;
             do
             {
@@ -50,27 +59,27 @@ namespace Template_Task_3.UI
                         break;
 
                     case MenuConstants.AddCustomerToQueue:
-                        Que.AddCustomerToQueue();
+                        Que.AddCustomerToQueue(logList.LogMessages,customerQueues.CustomerQueue);
                         break;
 
                     case MenuConstants.ServeNextCustomer:
-                        Que.ServeNextCustomer();
+                        Que.ServeNextCustomer(logList.LogMessages, customerQueues.CustomerQueue);
                         break;
 
                     case MenuConstants.PrintCustomerQueue:
-                        Que.PrintCustomerQueue();
+                        Que.PrintCustomerQueue(customerQueues.CustomerQueue);
                         break;
 
                     case MenuConstants.SellProduct:
-                        St.SellProduct();
+                        st.SellProduct();
                         break;
 
                     case MenuConstants.UndoLastSale:
-                        St.UndoLastSale();
+                        st.UndoLastSale();
                         break;
 
                     case MenuConstants.PrintLog:
-                        Logging.Log.PrintLog();
+                        Logging.Log.PrintLog(logList.LogMessages);
                         break;
 
                     case MenuConstants.ArrayLab:
@@ -82,7 +91,7 @@ namespace Template_Task_3.UI
                         break;
 
                     case MenuConstants.ReverseTextLab:
-                        St.ReverseTextLab();
+                        Stack.Stack.ReverseTextLab();
                         break;
 
                     case MenuConstants.WordCountLab:
@@ -102,7 +111,7 @@ namespace Template_Task_3.UI
                         break;
 
                     case MenuConstants.SaveLogToFile:
-                        Log.SaveLogToFile();
+                        Log.SaveLogToFile(logList.LogMessages);
                         break;
 
                     case MenuConstants.Exit:
