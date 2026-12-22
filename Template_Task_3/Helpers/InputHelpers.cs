@@ -58,4 +58,5 @@ public static class InputHelpers
         while (true);
 
     }
+    public static string ReadLine => Console.ReadLine() ?? string.Empty;
 }
