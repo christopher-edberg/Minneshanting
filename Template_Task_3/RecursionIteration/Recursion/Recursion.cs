@@ -4,9 +4,9 @@ using System.Text;
 
 namespace Template_Task_3.RecursionIteration.Recursion
 {
-    public static class Recursion
+    public class Recursion : IRecursion
     {
-        public static int RecursiveOdd(int n)
+        public int Odd(int n)
         {
             if (n <= 0)
             {
@@ -18,10 +18,10 @@ namespace Template_Task_3.RecursionIteration.Recursion
                 return 1;
             }
 
-            return RecursiveOdd(n - 1) + 2;
+            return Odd(n - 1) + 2;
         }
 
-        public static int RecursiveEven(int n)
+        public int Even(int n)
         {
             // 
             // Om n <= 0, kasta ArgumentException med meddelandet "n måste vara större än 0."
@@ -35,12 +35,12 @@ namespace Template_Task_3.RecursionIteration.Recursion
             if (n <= 0) throw new ArgumentException("n måste vara större än 0.");
             if (n == 1) return 2;
 
-            return RecursiveEven(n - 1) + 2;
+            return Even(n - 1) + 2;
         }
 
 
 
-        public static int FactorialRecursive(int n)
+        public  int Factorial(int n)
         {
             // 
             // Fakultet:
@@ -51,10 +51,10 @@ namespace Template_Task_3.RecursionIteration.Recursion
             // Annars returnera n * FactorialRecursive(n - 1).
             if (n <= 0) throw new ArgumentException("n måste vara större än 0.");
             if (n == 1 || n == 0) return 1;
-            return n * FactorialRecursive(n - 1);
+            return n * Factorial(n - 1);
         }
 
-        public static int SumRecursive(int n)
+        public int Sum(int n)
         {
             // 
             // Summera alla tal från 1 till n med rekursion.
@@ -64,12 +64,12 @@ namespace Template_Task_3.RecursionIteration.Recursion
             // = 15
             if (n == 0) return 0;
             if (n == 1) return 1;
-            return n + SumRecursive(n - 1);
+            return n + Sum(n - 1);
         }
 
 
 
-        public static int FibonacciRecursive(int n)
+        public int Fibonacci(int n)
         {
             // 
             // Fibonacci:
@@ -82,12 +82,12 @@ namespace Template_Task_3.RecursionIteration.Recursion
             if (n < 0) throw new ArgumentException("n måste vara större än 0.");
             if (n == 0) return 0;
             if (n == 1) return 1;
-            return FibonacciRecursive(n - 1) + FibonacciRecursive(n - 2);
+            return Fibonacci(n - 1) + Fibonacci(n - 2);
         }
 
 
 
-        public static int RecursiveOddWithTrace(int n)
+        public  int RecursiveOddWithTrace(int n)
         {
             Console.WriteLine($"Anropar RecursiveOddWithTrace({n})");
 
@@ -104,7 +104,7 @@ namespace Template_Task_3.RecursionIteration.Recursion
             return result;
         }
 
-        public static int RecursiveOddWithDepth(int n, int depth)
+        public  int RecursiveOddWithDepth(int n, int depth)
         {
             string indentation = new string(' ', depth * 2);
 

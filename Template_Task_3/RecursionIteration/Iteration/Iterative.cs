@@ -1,12 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Reflection.Metadata.Ecma335;
 using System.Text;
 
 namespace Template_Task_3.RecursionIteration.Iteration
 {
-    public static class Iterative
+    public class Iterative : IIterative
     {
-        public static int IterativeEven(int n)
+        public int Even(int n)
         {
             // 
             // Om n <= 0, kasta ArgumentException.
@@ -24,7 +25,17 @@ namespace Template_Task_3.RecursionIteration.Iteration
             }
             return even;
         }
-        public static int SumIterative(int n)
+        public int Odd(int n)
+        {
+            if (n <= 0) throw new ArgumentException("n måste vara större än 0.");
+            int odd = 1;
+            for (int i = 1; i < n; i++)
+            {
+                odd += 2;
+            }
+            return odd;
+        }
+        public int Sum(int n)
         {
             // 
             // Summera alla tal från 1 till n med en loop.
@@ -35,7 +46,7 @@ namespace Template_Task_3.RecursionIteration.Iteration
             }
             return sum;
         }
-        public static int FibonacciIterative(int n)
+        public int Fibonacci(int n)
         {
             // 
             // Implementera Fibonacci med loop.

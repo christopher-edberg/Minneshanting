@@ -4,6 +4,11 @@ using System.Text;
 using Template_Task_3.Helpers;
 using Template_Task_3.Logging;
 
+using Dict = Template_Task_3.Dictionary.Dictionary;
+using Que = Template_Task_3.Queue.Queue;
+using St = Template_Task_3.Stack.Stack;
+using BSH = Template_Task_3.Blandat_Stack_Heap;
+
 namespace Template_Task_3.UI
 {
     internal static class UI
@@ -23,45 +28,45 @@ namespace Template_Task_3.UI
                 switch (choice)
                 {
                     case MenuConstants.ShowProducts:
-                        Dictionary.Dictionary.PrintProducts();
+                        Dict.PrintProducts();
                         break;
 
                     case MenuConstants.FindProduct:
-                        Dictionary.Dictionary.FindProduct();
+                        Dict.FindProduct();
                         break;
 
                     case MenuConstants.AddProduct:
-                        Dictionary.Dictionary.AddProduct();
+                        Dict.AddProduct();
                         break;
 
                     case MenuConstants.ChangeStock:
-                        Dictionary.Dictionary.ChangeStock();
+                        Dict.ChangeStock();
                         break;
 
                     case MenuConstants.GetBetterPrice:
                         Console.Write("Ange produktkod: ");
-                        decimal res =Dictionary.Dictionary.GetPriceBetter(Helpers.InputHelpers.ReadLine.ToUpper());
+                        decimal res = Dict.GetPriceBetter(Helpers.InputHelpers.ReadLine.ToUpper());
                         Console.WriteLine($"Cost: {res}");
                         break;
 
                     case MenuConstants.AddCustomerToQueue:
-                        Queue.Queue.AddCustomerToQueue();
+                        Que.AddCustomerToQueue();
                         break;
 
                     case MenuConstants.ServeNextCustomer:
-                        Queue.Queue.ServeNextCustomer();
+                        Que.ServeNextCustomer();
                         break;
 
                     case MenuConstants.PrintCustomerQueue:
-                        Queue.Queue.PrintCustomerQueue();
+                        Que.PrintCustomerQueue();
                         break;
 
                     case MenuConstants.SellProduct:
-                        Stack.Stack.SellProduct();
+                        St.SellProduct();
                         break;
 
                     case MenuConstants.UndoLastSale:
-                        Stack.Stack.UndoLastSale();
+                        St.UndoLastSale();
                         break;
 
                     case MenuConstants.PrintLog:
@@ -77,19 +82,19 @@ namespace Template_Task_3.UI
                         break;
 
                     case MenuConstants.ReverseTextLab:
-                        Stack.Stack.ReverseTextLab();
+                        St.ReverseTextLab();
                         break;
 
                     case MenuConstants.WordCountLab:
-                        Blandat_Stack_Heap.WordCount.WordCountLab();
+                        BSH.WordCount.WordCountLab();
                         break;
 
                     case MenuConstants.ParenthesesLab:
-                        Blandat_Stack_Heap.Stack.ParenthesesLab();
+                        BSH.Stack.ParenthesesLab();
                         break;
 
                     case MenuConstants.MemoryLab:
-                        Blandat_Stack_Heap.MemoryLabs.MemoryLab();
+                        BSH.MemoryLabs.MemoryLab();
                         break;
 
                     case MenuConstants.RecursionLab:

@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using Template_Task_3.RecursionIteration.Iteration;
+using Template_Task_3.RecursionIteration.Recursion;
 
 namespace Template_Task_3.RecursionIteration.RecursionLabs
 {
@@ -27,28 +29,30 @@ namespace Template_Task_3.RecursionIteration.RecursionLabs
                 Console.WriteLine("n måste vara större än 0.");
                 return;
             }
-
+            IRecursion rec = new Recursion.Recursion();
+            IIterative itr = new Iteration.Iterative();
             Console.WriteLine();
-            Console.WriteLine($"RecursiveOdd({n}) = {RecursionIteration.Recursion.Recursion.RecursiveOdd(n)}");
+            Console.WriteLine($"RecursiveOdd({n}) = {rec.Odd(n)}");
+            Console.WriteLine($"IterativeOdd({n}) = {itr.Odd(n)}");
 
             // 
             // När du har implementerat metoderna nedan kan du avkommentera raderna.
 
-            Console.WriteLine($"RecursiveEven({n}) = {RecursionIteration.Recursion.Recursion.RecursiveEven(n)}");
-            Console.WriteLine($"IterativeEven({n}) = {RecursionIteration.Iteration.Iterative.IterativeEven(n)}");
-            Console.WriteLine($"FactorialRecursive({n}) = {RecursionIteration.Recursion.Recursion.FactorialRecursive(n)}");
-            Console.WriteLine($"SumRecursive({n}) = {RecursionIteration.Recursion.Recursion.SumRecursive(n)}");
-            Console.WriteLine($"SumIterative({n}) = {RecursionIteration.Iteration.Iterative.SumIterative(n)}");//{RecursionIteration.Iterative.SumIterative(n)}");
-            Console.WriteLine($"FibonacciRecursive({n}) = {RecursionIteration.Recursion.Recursion.FibonacciRecursive(n)}");
-            Console.WriteLine($"FibonacciIterative({n}) = {RecursionIteration.Iteration.Iterative.FibonacciIterative(n)}");
+            Console.WriteLine($"RecursiveEven({n}) = {rec.Even(n)}");
+            Console.WriteLine($"IterativeEven({n}) = {itr.Even(n)}");
+            Console.WriteLine($"FactorialRecursive({n}) = {rec.Factorial(n)}");
+            Console.WriteLine($"SumRecursive({n}) = {rec.Sum(n)}");
+            Console.WriteLine($"SumIterative({n}) = {itr.Sum(n)}");//{RecursionIteration.Iterative.SumIterative(n)}");
+            Console.WriteLine($"FibonacciRecursive({n}) = {rec.Fibonacci(n)}");
+            Console.WriteLine($"FibonacciIterative({n}) = {itr.Fibonacci(n)}");
 
             Console.WriteLine();
             Console.WriteLine("Trace av rekursion:");
-            RecursionIteration.Recursion.Recursion.RecursiveOddWithTrace(n);
+            rec.RecursiveOddWithTrace(n);
 
             Console.WriteLine();
             Console.WriteLine("Trace med indrag (visar rekursionsdjup):");
-            RecursionIteration.Recursion.Recursion.RecursiveOddWithDepth(n, 0);
+            rec.RecursiveOddWithDepth(n, 0);
 
             // Fråga 1:
             // Vad är ett basfall?
