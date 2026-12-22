@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Template_Task_3.Array
 {
-    public class Array
+    public static class Array
     {
         // ============================================================
         // DEL 5 - ARRAY

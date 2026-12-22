@@ -4,19 +4,19 @@ using System.Text;
 
 namespace Template_Task_3.RecursionIteration.RecursionLabs
 {
-    internal class RecursionLabs
+    internal static class RecursionLabs
     {
         // ============================================================
         // DEL 9 - REKURSION OCH ITERATION EXTRA om tid finns
         // ============================================================
-        static string ReadLine => Console.ReadLine() ?? string.Empty;
+        
         public static void RecursionLab()
         {
             Console.WriteLine("=== Rekursion och iteration ===");
 
             Console.Write("Ange n: ");
 
-            if (!int.TryParse(ReadLine, out int n))
+            if (!int.TryParse(Helpers.InputHelpers.ReadLine, out int n))
             {
                 Console.WriteLine("Du måste skriva ett heltal.");
                 return;

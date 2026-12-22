@@ -6,7 +6,7 @@ using Template_Task_3.Helpers;
 
 namespace Template_Task_3.Queue
 {
-    internal class Queue
+    internal static class Queue
     {
         // ============================================================
         // DEL 2 - QUEUE

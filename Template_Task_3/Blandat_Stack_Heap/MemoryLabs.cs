@@ -6,7 +6,7 @@ using Template_Task_3.StackAndHeap;
 
 namespace Template_Task_3.Blandat_Stack_Heap
 {
-    public class MemoryLabs
+    public static class MemoryLabs
     {
         // ============================================================
         // DEL 8 - STACKEN OCH HEAPEN

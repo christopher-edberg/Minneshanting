@@ -1,6 +1,6 @@
 ﻿namespace Template_Task_3.Logging
 {
-    public class Log
+    public static class Log
     {
         // ============================================================
         // DEL 4 - LIST

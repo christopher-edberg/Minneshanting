@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Template_Task_3.ListLabs
 {
-    internal class ListLabs
+    internal static class ListLabs
     {
         public static void ListLab()
         {

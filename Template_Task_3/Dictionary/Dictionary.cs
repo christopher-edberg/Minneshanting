@@ -6,7 +6,7 @@ using Template_Task_3.Helpers;
 
 namespace Template_Task_3.Dictionary
 {
-    internal class Dictionary
+    internal static class Dictionary
     {
         // ============================================================
         // DEL 1 - PRODUKTER OCH DICTIONARY

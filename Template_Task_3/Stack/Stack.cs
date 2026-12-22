@@ -6,7 +6,7 @@ using Template_Task_3.Helpers;
 
 namespace Template_Task_3.Stack
 {
-    internal class Stack
+    internal static class Stack
     {
         // ============================================================
         // DEL 3 - STACK OCH FÖRSÄLJNING

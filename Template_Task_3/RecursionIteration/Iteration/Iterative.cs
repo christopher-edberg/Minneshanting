@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Template_Task_3.RecursionIteration.Iteration
 {
-    public class Iterative
+    public static class Iterative
     {
         public static int IterativeEven(int n)
         {

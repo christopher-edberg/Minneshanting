@@ -2,13 +2,11 @@
 using System.Xml.Linq;
 using Template_Task_3.DemoClasses;
 using Template_Task_3.Helpers;
-using Template_Task_3.Logging;
-using Template_Task_3.StackAndHeap;
-using Template_Task_3.RecursionIteration.Iteration;
+
 
 namespace Template_Task_3;
 
-internal class Program : Log
+internal class Program
 {
     static void Main(string[] args)
     {

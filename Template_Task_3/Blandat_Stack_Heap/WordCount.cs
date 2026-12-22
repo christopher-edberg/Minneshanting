@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Template_Task_3.Blandat_Stack_Heap
 {
-    public class WordCount
+    public static class WordCount
     {
         // ============================================================
         // DEL 6 - DICTIONARY SOM RÄKNARE

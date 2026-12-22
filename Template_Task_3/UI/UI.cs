@@ -6,7 +6,7 @@ using Template_Task_3.Logging;
 
 namespace Template_Task_3.UI
 {
-    internal class UI
+    internal static class UI
     {
         internal static void MenuLoop()
         {
@@ -40,7 +40,8 @@ namespace Template_Task_3.UI
 
                     case MenuConstants.GetBetterPrice:
                         Console.Write("Ange produktkod: ");
-                        Dictionary.Dictionary.GetPriceBetter(Helpers.InputHelpers.ReadLine.ToUpper());
+                        decimal res =Dictionary.Dictionary.GetPriceBetter(Helpers.InputHelpers.ReadLine.ToUpper());
+                        Console.WriteLine($"Cost: {res}");
                         break;
 
                     case MenuConstants.AddCustomerToQueue:

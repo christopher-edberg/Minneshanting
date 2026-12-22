@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Template_Task_3.RecursionIteration.Recursion
 {
-    public class Recursion
+    public static class Recursion
     {
         public static int RecursiveOdd(int n)
         {

@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Template_Task_3.Blandat_Stack_Heap
 {
-    public class Stack
+    public static class Stack
     {
         // ============================================================
         // DEL 7 - PARENTESKONTROLL - Använd lämpliga datastrukturer
