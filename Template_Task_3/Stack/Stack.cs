@@ -45,12 +45,15 @@ namespace Template_Task_3.Stack
                 else Console.WriteLine("Felaktig produktkod.");
 
             }
+
             //Tar inte bort kunden, en kund bör inte vara begränsad till att köpa 1 produkt per gång, ingen vill väl stå i kö för varje enstaka produkt.
+            
+            
             //Console.WriteLine("TODO: Implementera SellProduct.");
 
             // Fråga:
             // Varför sparar vi försäljningar i en Stack?
-            Console.WriteLine("Svar: Vi använder en stack för att lätt kunna ångra den senaste försäljningen.");
+            Console.WriteLine("Svar: Vi använder en stack för att lätt kunna ångra den senaste försäljningen då den är överst.");
         }
 
         public static void UndoLastSale()//List<string> logMessages,Dictionary<string,Product> products,Stack<Sale> saleHistory)

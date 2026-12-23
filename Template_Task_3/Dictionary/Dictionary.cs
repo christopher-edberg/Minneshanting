@@ -70,9 +70,9 @@ namespace Template_Task_3.Dictionary
             // Slå upp produkten med TryGetValue
             // Om produkten finns, skriv ut den.
             // Om produkten saknas, skriv ett felmeddelande.
-            string code = InputHelpers.ReadString("Skriv in produktkod.").ToUpper();
+            string code = InputHelpers.ReadString($"").ToUpper();
             bool ok = Variables.products.TryGetValue(code, out var product);
-            Console.WriteLine(ok ? product : "Produkten existerar ej");
+            Console.WriteLine(ok ? product : $"{Environment.NewLine}Produkten existerar ej {Environment.NewLine}");
             //Console.WriteLine("TODO: Implementera FindProduct.");
 
             // Fråga:
@@ -185,7 +185,7 @@ namespace Template_Task_3.Dictionary
             dict["KAF"] = 15;
             dict["BUL"] = 18;
             dict["MCK"] = 35;
-            bool ok = Variables.products.TryGetValue(code, out var product);
+            bool ok = dict.TryGetValue(code, out var product);
 
 
             // Fråga:
@@ -193,7 +193,7 @@ namespace Template_Task_3.Dictionary
             Console.WriteLine("Svar: Dictionary lösningen är mycket bättre då den tillåter oss att expandera koden för nya produkter mycket lättare till skillnad " +
                 "från att hårdkoda värden i nästade if-satser, med dictionary kan vi lägga till dem i prislistan direct när product objektet skapas utan att behöva skriva ny kod för varje objekt.");
 
-            return ok ? product!.Price : -1;
+            return ok ? product : -1;
         }
     }
 }

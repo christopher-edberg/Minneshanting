@@ -1,1 +1,14 @@
-Produkten med kod TEKAKA har lagts till.
+Produkten med kod AWDAWDAWD har lagts till.
+Produkten med kod 123 har lagts till.
+Lagersaldot för produkten: 123 har uppdaterat från 123 till 123123
+Lagersaldot för produkten: TE har uppdaterat från 10 till 123
+Christopher har lagts till i customerQueue på plats 1.
+Christopher har lagts till i customerQueue på plats 2.
+123 har lagts till i customerQueue på plats 3.
+Christopher har blivit betjänad.
+Christopher har blivit betjänad.
+123 har blivit betjänad.
+Tom har lagts till i customerQueue på plats 1.
+Te har sålts till Tom.
+Försäljning av Te har ångrats.
+Created logg file.
